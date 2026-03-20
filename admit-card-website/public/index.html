@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-SAT Admit Card Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div class="search-container no-print" id="searchSection">
+        <div class="search-card">
+            <div class="portal-header">
+                <img src="logo.png" alt="Logo" class="portal-logo">
+                <h2>G-SAT 2026</h2>
+                <p>Geetanjali Public Sr. Sec. School</p>
+            </div>
+            <form id="searchForm">
+                <div class="input-group">
+                    <label>Student Full Name</label>
+                    <input type="text" id="studentName" placeholder="Enter name as per school records" required>
+                </div>
+                <div class="input-group">
+                    <label>Date of Birth</label>
+                    <input type="date" id="studentDOB" required>
+                </div>
+                <div id="errorMessage" class="error-msg hidden"></div>
+                <button type="submit" id="submitBtn">Generate Admit Card</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="result-container hidden" id="resultSection">
+        <div class="actions no-print">
+            <button class="btn-secondary" onclick="window.location.reload()"><- Back to Search</button>
+            <button class="btn-primary" id="downloadPdfBtn">Download PDF</button>
+            <button class="btn-primary" onclick="window.print()">Print Card</button>
+        </div>
+
+        <div class="admit-card-wrapper" id="admitCard">
+            <div class="admit-card-header">
+                <img src="logo.png" alt="School Logo" class="school-logo">
+                <div class="header-text">
+                    <h1>GEETANJALI PUBLIC SR. SEC. SCHOOL</h1>
+                    <p class="school-address">Near Malji Ka Kamra, Churu (Raj.)</p>
+                    <div class="exam-tag">ADMIT CARD: G-SAT 2026</div>
+                </div>
+            </div>
+
+            <div class="admit-card-body">
+                <h3 class="section-title">Candidate Particulars</h3>
+                <table class="details-table">
+                    <tr>
+                        <td class="label">Student Name</td>
+                        <td class="value" id="display-name" colspan="3"></td>
+                    </tr>
+                    <tr>
+                        <td class="label">Father's Name</td>
+                        <td class="value" id="display-father"></td>
+                        <td class="label">Class</td>
+                        <td class="value" id="display-class"></td>
+                    </tr>
+                    <tr>
+                        <td class="label">Date of Birth</td>
+                        <td class="value" id="display-dob"></td>
+                        <td class="label">Exam Center</td>
+                        <td class="value" id="display-center"></td>
+                    </tr>
+                </table>
+
+                <div class="signature-section">
+                    <div class="sig-block">
+                        <div class="sig-line"></div>
+                        <p>Candidate's Signature</p>
+                    </div>
+                    <div class="sig-block">
+                        <div class="sig-line">
+                            <img src="principal-sig.png" alt="Signature" class="principal-sign">
+                        </div>
+                        <p>Principal's Signature</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admit-card-footer">
+                <h4 class="instr-title">EXAMINATION INSTRUCTIONS</h4>
+                <ul class="instr-list">
+                    <li>Candidates must report to the center 30 minutes before the scheduled time.</li>
+                    <li>Entry will not be permitted without this original Admit Card and a valid ID proof.</li>
+                    <li>Use of mobile phones, calculators, or any electronic gadgets is strictly prohibited.</li>
+                    <li>The exam center address is mentioned above; please verify the location in advance.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
